@@ -1,0 +1,21 @@
+; Restart after editing. Positive whole numbers only.
+[cost]
+Road=2
+Bridge=55
+House=15
+Farm=24
+Well=10
+Market=18
+Granary=15
+Timber=18
+
+[balance]
+coins=110
+food=100
+crossing=80
+freight=20
+households=20
+toll=5
+term=8
+trade=20
+tax=3

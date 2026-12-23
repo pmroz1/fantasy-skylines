@@ -1,0 +1,55 @@
+; One political action per season. Three of five votes carry a motion.
+[council]
+voting_seasons=3
+support=55
+report_cost=6
+report_bonus=20
+bribe_cost=8
+bribe_exposure=40
+secret_exposure=60
+inquiry=70
+trust_loss=10
+grant=30
+fair_income=5
+fair_seasons=6
+buyback=10
+petition_wait=2
+petition_term=3
+settlement=12
+
+; An office holder wants the named seat. 0 is Reedbank and 1 is Highpine.
+; The four envoys want their preferred marriage charter from dynasty.txt.
+[sister]
+seat=0
+voice="Give me Reedbank. The guilds need a voice where the river tolls are set."
+clue="Two sets of accounts carry the same guild seal."
+secret="She charged the guild for timber her own workshop received free of charge."
+
+[doctor]
+seat=1
+voice="Give me Highpine and I’ll see that every lane has clean water."
+clue="The relief ledger lists a patient who never arrived."
+secret="He used the name of a departed courtier to pay for a free clinic."
+
+[ward]
+seat=1
+voice="I want Highpine to know me for what I do, not whose name I carry."
+clue="A petition reached the council before its witnesses signed."
+secret="She collected endorsements for office on a blank page and added the terms later."
+
+[ivy]
+clue="The guild keeps a green ribbon on one particular loom."
+secret="She paid a rival guild to hold back its finest cloth until her weavers sold out."
+
+[tide]
+clue="An unmarked ferry sails on the last night of every month."
+secret="He waives the ferry fees on cargo sent to his family's own warehouses."
+
+[ember]
+clue="A new mason signed a contract in the hand of a retired master."
+secret="She signed a stone contract under her tutor's name to save a struggling quarry."
+
+[dusk]
+clue="The ferrymen share a private list of empty berths."
+secret="He promised the same landing rights to both banks of the river."
+

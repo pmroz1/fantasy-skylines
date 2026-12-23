@@ -1,0 +1,18 @@
+; Cart capacity in units, speed in hundredths of a lot per second.
+; Durations in tenths of a second. 10 ticks = one second.
+[haul]
+capacity=6
+speed=115
+dispatch_ticks=11
+process_ticks=14
+site_limit=72
+warehouse_limit=120
+batch=3
+bread_per_flour=2
+timber_per_batch=2
+; New Settlement only. The first provisions are ready to eat.
+[start]
+provisions=60
+wood=48
+stone=18
+coins=140

@@ -1,0 +1,48 @@
+extends "preview.gd"
+
+func build(j,x,y):
+	await click(Vector2(96+j*124.54,820))
+	await click(game.board.camera.unproject_position(Vector3(x-6,0,y-4)))
+
+func run():
+	game = load("res://main.tscn").instantiate()
+	root.add_child(game)
+	for i in 4: await process_frame
+	await click(Vector2(1124,754))
+	var t = game.sim.s.towns[0]
+	check(t.has("settlement") and t.cells.is_empty(),"frontier default")
+	await capture("Frontier")
+	await click(game.board.camera.unproject_position(Vector3(-3,0,0)))
+	check(t.cells.get(Vector2i(3,4))=="House" and game.sim.report(0).workers==6,"settlers")
+	await build(4,2,4)
+	await build(3,2,3)
+	await build(5,2,5)
+	check(game.sim.report(0).free==0,"first production")
+	await click(Vector2(1390,43))
+	check(t.wood==36 and t.stone==18 and t.stock==54,"harvest does not credit undelivered materials")
+	check(t.freight.stores[Vector2i(2,4)].grain==18 and t.freight.trips.is_empty(),"grain waits for a connected buyer")
+	await build(1,4,4)
+	await click(Vector2(844,820))
+	var move = InputEventMouseMotion.new()
+	move.position = game.board.camera.unproject_position(Vector3(-3,0,-1))
+	root.push_input(move,true)
+	await process_frame
+	check(game.hint.text.contains("reach  2"),"preview household coverage  "+game.hint.text)
+	await build(6,3,3)
+	await build(7,4,3)
+	await click(Vector2(93,824))
+	await click(game.board.camera.unproject_position(Vector3(-3,.26,0)))
+	await capture("Hamlet")
+	await click(Vector2(1270,557))
+	check(game.sim.report(0).groups.Townspeople==8,"promotion")
+	await capture("Townspeople")
+	await click(Vector2(1260,304))
+	await capture("Society")
+	check(game.society_open,"society overlay")
+	await click(Vector2(1039,183))
+	await click(Vector2(1357,304))
+	check(game.badges.size()==3,"district access")
+	await click(game.badges[2].get_global_rect().get_center())
+	check(game.district==2,"inspect district")
+	print("Frontier UI failures: ",failed)
+	quit(failed)

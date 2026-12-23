@@ -1,0 +1,43 @@
+; Each new settlement family gets a name and a private purse.
+; Given names follow the portrait sheet in reading order.
+[families]
+given=["Elin","Corin","Mara","Bram","Idris","Lise","Edwin","Anya","Osric","Nia","Perrin","Mai"]
+surnames=["Bell","Thorne","Fenn","Pike","Alder","Hart","Wren","Moss","Rook","Vale","Ward","Keel","Swift","Reed","Fox","Finch","West","Marsh","Holt","Morrow","Lake","Lark","Webb","Grove"]
+savings=12
+wage=2
+shortage_cost=2
+
+; Base household earnings and ordinary seasonal expenses, before wages and tax.
+[budgets]
+Peasants=[5,2]
+Townspeople=[8,3]
+Knights=[16,4]
+Clergy=[16,4]
+Nobility=[23,6]
+Monarchs=[36,9]
+
+; Percent of the normal household tax defined by settlement.txt.
+[taxes]
+Light=50
+Standard=100
+Heavy=150
+
+; Improvements are funded from private savings after a run of good seasons.
+[development]
+secure_seasons=2
+renovation=6
+reserve=12
+distress_seasons=3
+mobility_seasons=3
+relief=8
+
+; A neighbourhood joins nearby homes on the same bank.
+; A public garden lowers living costs for the whole neighbourhood.
+[neighbourhoods]
+radius=3
+garden_cost=24
+garden_timber=4
+garden_saving=1
+quarter_income=2
+borough_income=5
+

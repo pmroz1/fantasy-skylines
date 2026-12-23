@@ -1,0 +1,33 @@
+; All durations are in seasons. Prices and tribute are paid from actual town accounts.
+[alliances]
+standing=45
+duration=12
+feast_cost=15
+feast_support=15
+council_support=12
+trade_discount=1
+
+; Standing needed to offer the lowest tribute. Each extra coin raises the demand.
+[vassals]
+standing=45
+per_coin=5
+max_tribute=5
+grant=12
+grant_loyalty=18
+grant_wait=3
+inheritance_loss=12
+warning=20
+grace=2
+
+; The first rival claim comes after one interval. A successful rival collects tribute for a fixed term.
+[claims]
+interval=8
+duration=3
+fee=15
+threshold=55
+ally_support=12
+aid_cost=12
+aid_support=16
+cooldown=6
+rival_term=12
+

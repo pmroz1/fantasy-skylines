@@ -1,0 +1,25 @@
+; Prices for level 2. Level 3 costs twice the listed price.
+[upgrade]
+House=14
+Farm=18
+Granary=12
+Timber=16
+Market=19
+Bridge=26
+Well=9
+
+; Added per level, in each building's own units.
+[gain]
+House=10
+Farm=40
+Granary=80
+Timber=3
+Market=3
+Bridge=20
+Well=1
+
+; Bonus for each district level above 1.
+[district]
+Harvest=20
+Freight=10
+Rent=2

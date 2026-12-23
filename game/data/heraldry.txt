@@ -1,0 +1,14 @@
+; Shield fields. Add more named six-digit colours to the list.
+[fields]
+Amethyst="512c65"
+Crimson="872938"
+Azure="21487a"
+Pine="195749"
+Sable="2a2a33"
+Russet="9b4825"
+
+; Keep each motif ID. Change its display name freely.
+[motifs]
+stag="Stag"
+eagle="Eagle"
+oak="Oak"

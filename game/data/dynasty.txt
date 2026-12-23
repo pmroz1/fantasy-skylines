@@ -1,0 +1,83 @@
+; Stable trait IDs are used in saves. Descriptions match the effects in lineage.gd and accords.gd.
+[traits]
+Patient="Site visits earn 5 extra trust"
+Ambitious="Pacts earn 2 more coins each season"
+Generous="Gifts earn 8 extra affection"
+Diplomatic="Marriage offers gain 8 points"
+Frugal="Gifts cost half as much"
+Charming="Courtship earns 8 extra affection"
+
+; Complete a request once per ruler by placing this building in Reedbank.
+[projects]
+sister="Market"
+doctor="Well"
+ward="House"
+ivy="Market"
+tide="Warehouse"
+ember="Quarry"
+dusk="Bridge"
+
+[terms]
+gift=12
+settlement_step=10
+max_steps=5
+counter_range=15
+counter_seasons=2
+ambition_reward=30
+
+; These four sections are marriage partners. Seat 0 is Reedbank. Seat 1 is Highpine.
+[ivy]
+name="Liora"
+house="Veyre"
+age=29
+pronouns="she/her"
+traits=["Diplomatic","Patient"]
+wish="My weavers need a foothold by the river. Give them a hall in Reedbank."
+field="175142"
+motif="oak"
+seat=0
+target=60
+income=6
+charter="Weavers’ hall"
+
+[tide]
+name="Soren"
+house="Caelis"
+age=27
+pronouns="he/him"
+traits=["Charming","Generous"]
+wish="My sailors tire of distant patrons. Let our customs court sit in Highpine."
+field="21487a"
+motif="eagle"
+seat=1
+target=66
+income=8
+charter="Customs court"
+
+[ember]
+name="Akane"
+house="Kisar"
+age=33
+pronouns="she/her"
+traits=["Ambitious","Frugal"]
+wish="I want a fair share of every contract. Highpine has the best stonecutters."
+field="872938"
+motif="stag"
+seat=1
+target=74
+income=10
+charter="Masons’ guild"
+
+[dusk]
+name="Darian"
+house="Orsai"
+age=36
+pronouns="he/him"
+traits=["Generous","Diplomatic"]
+wish="My family will invest in the ferry if we can keep our seat in Reedbank."
+field="512c65"
+motif="eagle"
+seat=0
+target=80
+income=12
+charter="Ferry company"

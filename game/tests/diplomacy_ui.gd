@@ -1,0 +1,86 @@
+extends "preview.gd"
+
+func press_key(key):
+	var event = InputEventKey.new()
+	event.keycode = key
+	event.pressed = true
+	root.push_input(event,true)
+	await process_frame
+
+func run():
+	game = load("res://main.tscn").instantiate()
+	root.add_child(game)
+	for i in 4: await process_frame
+	await click(Vector2(1124,754))
+	await click(Vector2(90,292))
+	await click(Vector2(320,246))
+	await click(Vector2(1325,412))
+	var s = game.sim.s
+	var d = s.diplomacy
+	var h = d.houses[2]
+	check(game.page=="Diplomacy" and game.diplomacy.selected==2,"summit from province")
+	await capture("Diplomacy")
+	await click(Vector2(863,831))
+	check(not h.alliance.is_empty(),"feast treaty")
+	await click(Vector2(1214,605))
+	check(game.page=="Clan" and game.family.focus==4,"meet Liora")
+	await click(Vector2(1227,348))
+	await press_key(KEY_P)
+	check(game.page=="Diplomacy" and game.sim.foreign.standing(game.sim,2)>=50,"return after meeting")
+	await capture("Fealty")
+	await click(Vector2(837,832))
+	check(h.oath.get("rate")==2 and not game.sim.controls(2),"voluntary oath")
+	await click(Vector2(1384,42))
+	check(d.received==2,"tribute shown")
+	await capture("Vassals")
+	await click(Vector2(882,826))
+	check(h.oath.get("aid",0)>s.season and h.oath.loyalty==100,"send vassal aid")
+	await click(Vector2(714,835))
+	check(h.oath.get("rate")==1,"negotiated reduction")
+	await press_key(KEY_ESCAPE)
+	check(game.page=="World","return to province")
+	for i in 7: await click(Vector2(1383,42))
+	check(d.hearing.get("claimant",0)>0,"rival claims")
+	await capture("Territories")
+	await click(Vector2(152,278))
+	check(game.diplomacy.tab=="Claims","jump to hearing")
+	await capture("Hearing")
+	await click(Vector2(871,824))
+	check(d.hearing.get("choice")=="Defend","intervention")
+	for i in 3: await click(Vector2(1383,42))
+	check(not d.hearing and game.diplomacy.tab=="Chronicle","verdict")
+	await capture("TreatyRecords")
+	await click(Vector2(275,261))
+	var funds = s.towns[0].coins
+	await click(Vector2(882,826))
+	check(s.towns[0].coins==funds and h.oath.loyalty==100,"no charge at full loyalty")
+	await click(Vector2(529,832))
+	check(not h.oath,"release")
+	await click(Vector2(1228,837))
+	await click(Vector2(1237,776))
+	await click(Vector2(1241,829))
+	for i in 5: await click(Vector2(1384,42))
+	check(s.realm.lands[2].delivered==3,"trade as grounds for claim")
+	await press_key(KEY_P)
+	await click(Vector2(747,507))
+	await click(Vector2(728,823))
+	check(d.hearing.get("claimant")==0,"file a player claim")
+	await click(Vector2(728,823))
+	check(d.hearing.get("choice")=="Aid","fund local works")
+	await capture("PlayerClaim")
+	for i in 3: await click(Vector2(1384,42))
+	check(not d.hearing and h.oath.get("liege")==0,"winning a hearing")
+	# Force a disloyal court to test the deadline link from the city screen.
+	h.oath.loyalty = 10
+	await click(Vector2(93,187))
+	await click(Vector2(1384,42))
+	await click(Vector2(151,278))
+	check(game.page=="Diplomacy" and game.diplomacy.tab=="Treaties" and game.diplomacy.selected==2,"secession alert selects vassal")
+	await capture("Secession")
+	await click(Vector2(882,826))
+	check(not h.oath.due and not game.sim.foreign.urgent(game.sim),"aid clears warning")
+	await click(Vector2(93,187))
+	check(game.page=="Build" and game.town==0,"return home")
+	print("Diplomacy UI failures: ",failed)
+	quit(failed)
+

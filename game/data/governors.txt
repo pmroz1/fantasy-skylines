@@ -1,0 +1,26 @@
+; One complete project per town per season. Road tiles count toward the ceiling.
+[defaults]
+ceiling=30
+reserve=25
+priority="Personal"
+target_homes=5
+road_limit=5
+mandate_bonus=38
+request_bonus=12
+
+; Scores added to each project category for the three offices.
+; Order is Food, Services, Trade, Growth.
+[offices]
+sister=[4, 0, 24, 2]
+doctor=[5, 35, 0, 0]
+ward=[16, 0, 3, 26]
+
+; Each active governor contributes both of their traits.
+[traits]
+Patient=[6, 8, 0, 0]
+Ambitious=[0, 0, 3, 10]
+Generous=[6, 10, 0, 0]
+Diplomatic=[0, 4, 10, 0]
+Frugal=[0, 0, 8, 0]
+Charming=[8, 0, 0, 6]
+

@@ -1,0 +1,55 @@
+; Birthdays occur every four seasons. Each annual lesson scores in one field from ages 6 through 18.
+[school]
+levels=[24,52,80]
+base=2
+aptitude=1
+tutor=1
+expert=2
+practice=2
+mentor_years=4
+choice_points=8
+
+; The ruling head and one family adviser can each bring expertise to court.
+; The higher rank applies when they share a field.
+[Stewardship]
+traits=["Frugal","Ambitious"]
+site="Market"
+per_rank=2
+
+[Diplomacy]
+traits=["Charming","Diplomatic"]
+site="Well"
+per_rank=3
+
+[Leadership]
+traits=["Patient","Generous"]
+site="Watch"
+per_rank=4
+
+; Each decision offers two lessons. Keep the two labels aligned with their fields.
+[age_6]
+title="The last apple"
+story="A market keeper gives {child} the last apple. Two hungry playmates ask for it. What advice do you give?"
+labels=["Divide it fairly","Let the children agree"]
+fields=["Stewardship","Diplomacy"]
+
+[age_12]
+title="A broken promise"
+story="{child} promised to help the town watch, then a friend asked for help at the fair. Which promise matters most?"
+labels=["Keep watch duty","Find a compromise"]
+fields=["Leadership","Diplomacy"]
+
+[age_16]
+title="After the storm"
+story="The river has flooded the old quarter. The council invites {child} to help. Where should they begin?"
+labels=["Restore the food stores","Organise the volunteers"]
+fields=["Stewardship","Leadership"]
+
+[branches]
+patronage_cost=10
+patronage_support=20
+ally_threshold=55
+feud_threshold=20
+ally_votes=5
+feud_votes=8
+

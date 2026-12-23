@@ -1,0 +1,14 @@
+[sister]
+name="Ren"
+role="Your sister • Guild leader"
+wish="I sold my workshop for your education. Give me the tolls and I’ll pay for a bridge."
+
+[doctor]
+name="Ivo"
+role="Town physician"
+wish="Give me the keys to the treasury. I'll dig wells beside dry homes."
+
+[ward]
+name="Tala"
+role="Your ward"
+wish="I want a place in this family. Let me carry our name into the next generation."

@@ -1,0 +1,23 @@
+; Four seasons make one year. Lifespans are assigned once and saved per person.
+[years]
+minimum_lifespan=68
+maximum_lifespan=86
+warning=2
+last_match=49
+last_child=52
+match_interval=4
+child_interval=3
+
+[succession]
+claim_seasons=4
+settlement=20
+
+; Names are used in order, then given a numeric suffix in later generations.
+[names]
+given=["Rowan","Amara","Cyril","Neris","Iria","Tristan","Maia","Alden","Eden","Tomas","Leona","Pascal","Maren","Florian","Sylvie","Cassian","Senna","Hugo","Lys","Idris"]
+houses=["Orrel","Linden","Serac","Vellis","Merrow","Astor","Halden","Rosen"]
+
+; Four courtiers who can visit the house. Each row has two different trait IDs.
+[visitors]
+traits=[["Ambitious","Generous"],["Charming","Patient"],["Diplomatic","Frugal"],["Patient","Generous"]]
+
